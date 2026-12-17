@@ -16,17 +16,24 @@ export function PhotoStrip() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <Reveal>
+    <Reveal style={styles.revealWrap}>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>PRE-WEDDING SHOOT</Text>
         <Text style={styles.sectionSub}>Swipe sideways · tap a photo to open it</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-          {PHOTOS.map((p, i) => (
-            <Pressable key={i} onPress={() => setOpen(i)} accessibilityRole="button">
-              <Image source={p} style={styles.photo} resizeMode="cover" />
-            </Pressable>
-          ))}
-        </ScrollView>
+        <View style={styles.hScroll}>
+          <ScrollView
+            horizontal
+            style={styles.hScrollInner}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.row}
+          >
+            {PHOTOS.map((p, i) => (
+              <Pressable key={i} onPress={() => setOpen(i)} accessibilityRole="button">
+                <Image source={p} style={styles.photo} resizeMode="cover" />
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
 
         <Modal visible={open !== null} transparent animationType="fade" onRequestClose={() => setOpen(null)}>
           <Pressable style={styles.backdrop} onPress={() => setOpen(null)}>
@@ -41,7 +48,8 @@ export function PhotoStrip() {
 }
 
 const styles = StyleSheet.create({
-  section: { alignItems: 'center' },
+  revealWrap: { width: '100%', alignSelf: 'stretch' },
+  section: { alignItems: 'center', width: '100%' },
   sectionTitle: {
     fontFamily: FONTS.display,
     fontSize: 16,
@@ -55,6 +63,8 @@ const styles = StyleSheet.create({
     color: COLORS.muted,
     marginBottom: 14,
   },
+  hScroll: { width: '100%', maxWidth: '100%', alignSelf: 'stretch', overflow: 'hidden' },
+  hScrollInner: { flexGrow: 0, flexShrink: 1 },
   row: { paddingHorizontal: 20, gap: 10, paddingVertical: 4 },
   photo: { width: 118, height: 168, borderRadius: 6, borderWidth: 1, borderColor: COLORS.goldPale },
   backdrop: {

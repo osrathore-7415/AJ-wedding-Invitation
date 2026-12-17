@@ -35,6 +35,19 @@ const FUNCTIONS: Function[] = [
     weekday: 'Friday',
     time: '7 pm onwards',
     venue: 'City Park Resort, Satna, Madhya Pradesh',
+    theme: 'Royal pastels',
+    colors: ['#a8b6d9', '#e3c9d6', '#b6c9a8'],
+    art: require('@/assets/invite/flowers_scroll_tl.png'),
+    artStyle: { position: 'absolute', right: 0, top: 0, width: 84, height: 120 },
+  },
+  {
+    id: 'mehndi',
+    ordinal: '29TH',
+    title: 'MEHNDI',
+    date: '29th January 2027',
+    weekday: 'Friday',
+    time: '11 am onwards',
+    venue: 'City Park Resort, Satna, Madhya Pradesh',
     theme: 'Shades of green',
     colors: ['#55603f', '#7c8763', '#a8b48c'],
     art: require('@/assets/invite/mehndi_art.png'),
@@ -48,7 +61,7 @@ const FUNCTIONS: Function[] = [
     weekday: 'Saturday',
     time: '6 pm onwards',
     venue: 'City Park Resort, Satna, Madhya Pradesh',
-    theme: 'Jewel tones & sparkle',
+    theme: 'Jewel tones',
     colors: ['#8e2f5f', '#1f6f8b', '#d4af37'],
     art: require('@/assets/invite/sangeet_art.png'),
     artStyle: { position: 'absolute', left: 6, top: 8, width: 78, height: 150 },
@@ -69,7 +82,7 @@ const FUNCTIONS: Function[] = [
   {
     id: 'shubh',
     ordinal: '31ST',
-    title: 'SHUBH VIVA(H)',
+    title: 'SHUBH VIVAH',
     date: '31st January 2027',
     weekday: 'Sunday',
     time: '7 pm onwards',
@@ -96,19 +109,29 @@ function ThemePill({ colors, theme }: { colors: string[]; theme: string }) {
 
 function FunctionCard({ fn, onPress, width }: { fn: Function; onPress: () => void; width: number }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={[styles.card, { width }]}>
-      <Image source={fn.art} style={fn.artStyle} resizeMode="contain" />
-      <View style={styles.cardBody}>
-        <Text style={styles.ordinal}>{fn.ordinal}</Text>
-        <Text style={styles.cardDate}>{fn.date}</Text>
-        <Text style={styles.cardTitle}>{fn.title}</Text>
-        <Text style={styles.cardMeta}>{fn.time}</Text>
-        <Text style={styles.cardMeta}>{fn.venue}</Text>
+    <View style={{ width }}>
+      <Pressable accessibilityRole="button" onPress={onPress} style={[styles.card, { width }]}>
+        <Image source={fn.art} style={fn.artStyle} resizeMode="contain" />
+        <View style={styles.cardBody}>
+          <Text style={styles.ordinal}>{fn.ordinal}</Text>
+          <Text style={styles.cardDate}>{fn.date}</Text>
+          <Text style={styles.cardTitle}>{fn.title}</Text>
+          <Text style={styles.cardMeta}>{fn.time}</Text>
+          <Text style={styles.cardMeta}>{fn.venue}</Text>
+        </View>
+      </Pressable>
+      <View style={styles.themeUnder}>
+        <Text style={styles.themeUnderTitle}>{fn.title}</Text>
+        <View style={styles.themeUnderRow}>
+          <View style={styles.dots}>
+            {fn.colors.map((c) => (
+              <View key={c} style={[styles.dot, { backgroundColor: c }]} />
+            ))}
+          </View>
+          <Text style={styles.themeUnderText}>{fn.theme}</Text>
+        </View>
       </View>
-      <View style={styles.pillWrap}>
-        <ThemePill colors={fn.colors} theme={fn.theme} />
-      </View>
-    </Pressable>
+    </View>
   );
 }
 
@@ -119,19 +142,22 @@ export function CelebrationsRow() {
   const cardH = cardW * (16 / 9);
 
   return (
-    <Reveal>
+    <Reveal style={styles.revealWrap}>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>THE CELEBRATIONS</Text>
         <Text style={styles.sectionSub}>Swipe sideways · tap a card to open it</Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.row}
-        >
-          {FUNCTIONS.map((fn) => (
-            <FunctionCard key={fn.id} fn={fn} width={cardW} onPress={() => setOpen(fn)} />
-          ))}
-        </ScrollView>
+        <View style={styles.hScroll}>
+          <ScrollView
+            horizontal
+            style={styles.hScrollInner}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.row}
+          >
+            {FUNCTIONS.map((fn) => (
+              <FunctionCard key={fn.id} fn={fn} width={cardW} onPress={() => setOpen(fn)} />
+            ))}
+          </ScrollView>
+        </View>
 
         <Modal visible={!!open} transparent animationType="fade" onRequestClose={() => setOpen(null)}>
           <Pressable style={styles.backdrop} onPress={() => setOpen(null)}>
@@ -162,7 +188,8 @@ export function CelebrationsRow() {
 }
 
 const styles = StyleSheet.create({
-  section: { alignItems: 'center' },
+  revealWrap: { width: '100%', alignSelf: 'stretch' },
+  section: { alignItems: 'center', width: '100%' },
   sectionTitle: {
     fontFamily: FONTS.display,
     fontSize: 16,
@@ -176,7 +203,9 @@ const styles = StyleSheet.create({
     color: COLORS.muted,
     marginBottom: 14,
   },
-  row: { paddingHorizontal: 20, gap: 14, paddingVertical: 6 },
+  hScroll: { width: '100%', maxWidth: '100%', alignSelf: 'stretch', overflow: 'hidden' },
+  hScrollInner: { flexGrow: 0, flexShrink: 1 },
+  row: { paddingHorizontal: 20, gap: 14, paddingVertical: 6, alignItems: 'flex-start' },
   card: {
     height: 340,
     backgroundColor: COLORS.cream,
@@ -192,7 +221,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
     elevation: 4,
   },
-  cardBody: { marginTop: 150, marginBottom: 4 },
+  cardBody: { marginTop: 150, marginBottom: 10 },
   ordinal: {
     fontFamily: FONTS.displayBold,
     fontSize: 17,
@@ -224,7 +253,30 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 17,
   },
-  pillWrap: { alignItems: 'center', marginTop: 10 },
+  themeUnder: { alignItems: 'center', marginTop: 10 },
+  themeUnderTitle: {
+    fontFamily: FONTS.display,
+    fontSize: 12,
+    letterSpacing: 2,
+    color: COLORS.ink,
+    marginBottom: 5,
+  },
+  themeUnderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.goldSoft,
+    borderRadius: 20,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    backgroundColor: COLORS.cream,
+  },
+  themeUnderText: {
+    fontFamily: FONTS.serifSemi,
+    fontSize: 11,
+    color: COLORS.gold,
+    letterSpacing: 0.3,
+  },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',

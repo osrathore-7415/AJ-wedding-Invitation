@@ -29,6 +29,7 @@ function Invitation() {
         onScroll={onScroll}
         scrollEventThrottle={32}
         showsVerticalScrollIndicator={false}
+        style={styles.page}
         contentContainerStyle={styles.content}
       >
         <View style={styles.header}>
@@ -69,6 +70,7 @@ export default function InvitationScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.cream },
+  page: { width: '100%', flexGrow: 0 },
   content: { paddingVertical: 28, paddingHorizontal: 16, gap: 26, alignItems: 'center' },
   header: { alignItems: 'center', marginBottom: 6 },
   headerSmall: {
