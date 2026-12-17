@@ -3,7 +3,8 @@ import { Image, Linking, Pressable, StyleSheet, Text, TextInput, View } from 're
 import { COLORS, FONTS } from '@/constants/theme';
 import { InvitationCard, Reveal } from './Reveal';
 
-const WHATSAPP = '917898245501';
+const WHATSAPP = '918770968669';
+const WHATSAPP_LABEL = '+91 87709 68669';
 
 const SAMPLE_WISHES = [
   { name: 'Kavya', text: 'Wishing you both a lifetime of laughter, adventure and love. So happy to be at the mandap!' },
@@ -15,9 +16,15 @@ export function WishesCard() {
   const [message, setMessage] = useState('');
 
   const send = () => {
-    const body = message.trim()
-      ? `Namaste${name.trim() ? ' ' + name.trim() : ''}, I send my warm wishes to Anjnesh & Avantika. ${message.trim()}`
-      : `Namaste${name.trim() ? ' ' + name.trim() : ''}, I send my warm wishes to Anjnesh & Avantika on their wedding.`;
+    const who = name.trim() ? name.trim() : 'A friend of the family';
+    const wish = message.trim()
+      ? message.trim()
+      : 'Wishing you a lifetime of love, laughter and togetherness.';
+    const body =
+      `Namaste Anjnesh & Avantika,\n\n` +
+      `${wish}\n\n` +
+      `From: ${who}\n` +
+      `— sent via the wedding invitation`;
     Linking.openURL(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`).catch(() => undefined);
   };
 
@@ -48,6 +55,7 @@ export function WishesCard() {
 
           <Pressable style={styles.btn} onPress={send} accessibilityRole="button">
             <Text style={styles.btnText}>Send wishes on WhatsApp</Text>
+            <Text style={styles.btnSub}>to {WHATSAPP_LABEL}</Text>
           </Pressable>
 
           <View style={styles.wishes}>
@@ -104,6 +112,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   btnText: { fontFamily: FONTS.serifSemi, fontSize: 14, color: COLORS.gold, letterSpacing: 0.5 },
+  btnSub: { fontFamily: FONTS.serif, fontSize: 11, color: COLORS.muted, marginTop: 3 },
   wishes: { width: '100%', marginTop: 16 },
   wish: {
     borderLeftWidth: 2,
