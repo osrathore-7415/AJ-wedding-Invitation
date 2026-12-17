@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { COLORS, FONTS } from '@/constants/theme';
 import { ScrollProvider, useScrollReveal } from '@/components/invite/Reveal';
+import { PetalRainProvider } from '@/components/invite/PetalRain';
 import { GaneshCard } from '@/components/invite/GaneshCard';
 import { ScrollCard } from '@/components/invite/ScrollCard';
 import { BlessingsCard } from '@/components/invite/BlessingsCard';
@@ -58,9 +59,11 @@ function Invitation() {
 
 export default function InvitationScreen() {
   return (
-    <ScrollProvider>
-      <Invitation />
-    </ScrollProvider>
+    <PetalRainProvider>
+      <ScrollProvider>
+        <Invitation />
+      </ScrollProvider>
+    </PetalRainProvider>
   );
 }
 

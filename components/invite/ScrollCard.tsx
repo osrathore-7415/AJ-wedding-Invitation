@@ -2,46 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { COLORS, FONTS } from '@/constants/theme';
 import { InvitationCard, Reveal } from './Reveal';
+import { usePetalRain } from './PetalRain';
+import { CalendarSheet } from './CalendarSheet';
 
 const EVENT_DATE = '20270131';
 
-function Petal({ delay, left }: { delay: number; left: number }) {
-  const anim = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.delay(delay),
-        Animated.timing(anim, {
-          toValue: 1,
-          duration: 5200,
-          easing: Easing.linear,
-          useNativeDriver: true,
-        }),
-      ])
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [anim, delay]);
-
-  const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [-60, 620] });
-  const translateX = anim.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 18, -8] });
-  const rotate = anim.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '320deg'] });
-
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[
-        styles.petal,
-        { left, transform: [{ translateY }, { translateX }, { rotate }] },
-      ]}
-    >
-      <View style={styles.petalShape} />
-    </Animated.View>
-  );
-}
-
 export function ScrollCard() {
   const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const { startPetals } = usePetalRain();
   const openAnim = useRef(new Animated.Value(0)).current;
   const monogram = useRef(new Animated.Value(1)).current;
 
@@ -64,16 +33,6 @@ export function ScrollCard() {
   const innerOpacity = openAnim.interpolate({ inputRange: [0.35, 0.8], outputRange: [0, 1] });
   const innerTranslate = openAnim.interpolate({ inputRange: [0, 1], outputRange: [16, 0] });
 
-  const addToCalendar = () => {
-    const url =
-      'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=' + encodeURIComponent('Wedding of Anjnesh & Avantika') +
-      '&dates=' + EVENT_DATE + 'T180000Z/' + '20270201T130000Z' +
-      '&details=' + encodeURIComponent('With the blessings of our elders. City Park Resort, Satna, Madhya Pradesh 485001') +
-      '&location=' + encodeURIComponent('City Park Resort, Satna, Madhya Pradesh 485001');
-    Linking.openURL(url).catch(() => undefined);
-  };
-
   return (
     <Reveal>
       <InvitationCard>
@@ -84,7 +43,13 @@ export function ScrollCard() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={open ? 'Scroll opened' : 'Tap the scroll to open'}
-            onPress={() => setOpen((v) => !v)}
+            onPress={() => {
+              setOpen((v) => {
+                const next = !v;
+                if (next) startPetals();
+                return next;
+              });
+            }}
             style={styles.press}
           >
             <Animated.View style={[styles.rodTop, { opacity: rodOpacity }]}>
@@ -102,7 +67,7 @@ export function ScrollCard() {
                 <Pressable
                   onPress={(e: any) => {
                     e?.stopPropagation?.();
-                    addToCalendar();
+                    setSheet(true);
                   }}
                   style={styles.datePill}
                 >
@@ -128,11 +93,7 @@ export function ScrollCard() {
           </Pressable>
         </View>
 
-        {open &&
-          [0, 1, 2, 3, 4, 5].map((i) => (
-            <Petal key={i} delay={i * 700} left={28 + i * 52} />
-          ))}
-
+        <CalendarSheet visible={sheet} onClose={() => setSheet(false)} />
       </InvitationCard>
     </Reveal>
   );
@@ -198,13 +159,5 @@ const styles = StyleSheet.create({
     color: COLORS.muted,
     marginTop: 14,
     letterSpacing: 0.4,
-  },
-  petal: { position: 'absolute', top: 0 },
-  petalShape: {
-    width: 12,
-    height: 16,
-    borderRadius: 12,
-    backgroundColor: '#e9a7bd',
-    opacity: 0.85,
   },
 });
