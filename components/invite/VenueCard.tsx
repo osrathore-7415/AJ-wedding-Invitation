@@ -3,7 +3,7 @@ import { Animated, Easing, Image, Linking, Pressable, StyleSheet, Text, View } f
 import { COLORS, FONTS } from '@/constants/theme';
 import { InvitationCard, Reveal } from './Reveal';
 
-const QUERY = 'City Park Resort, Satna, Madhya Pradesh 485001';
+const QUERY = 'City Park, Satna, Madhya Pradesh 485001';
 
 export function VenueCard() {
   const rise = useRef(new Animated.Value(0)).current;
