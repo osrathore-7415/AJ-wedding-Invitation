@@ -84,5 +84,5 @@ const styles = StyleSheet.create({
     color: COLORS.olive,
     marginHorizontal: 4,
   },
-  ganeshArt: { flex: 1, width: '100%', marginTop: 4 },
+  ganeshArt: { flex: 1, width: '94%', marginTop: 4 },
 });

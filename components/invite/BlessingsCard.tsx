@@ -57,8 +57,8 @@ export function BlessingsCard() {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: 'center', paddingHorizontal: 26, paddingTop: 12 },
-  toran: { height: 150, alignItems: 'center' },
-  toranImg: { height: 150, width: 160 },
+  toran: { height: 230, alignItems: 'center' },
+  toranImg: { height: 230, width: 96 },
   lead: {
     fontFamily: FONTS.serifItalic,
     fontSize: 15,

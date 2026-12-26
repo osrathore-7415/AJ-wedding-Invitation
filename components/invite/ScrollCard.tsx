@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   tl: { position: 'absolute', top: 0, left: 0, width: 190, height: 100 },
   br: { position: 'absolute', bottom: -6, right: -6, width: 145, height: 185 },
   scrollWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  press: { width: '84%', alignItems: 'center' },
+  press: { width: '72%', alignItems: 'center' },
   rodTop: { width: '100%', height: 26, justifyContent: 'center' },
   rodBottom: { width: '100%', height: 26, justifyContent: 'center' },
   rod: { width: '100%', height: 26 },

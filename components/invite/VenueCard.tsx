@@ -84,5 +84,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#fffdf6',
   },
   btnText: { fontFamily: FONTS.serifSemi, fontSize: 15, color: COLORS.gold, letterSpacing: 0.6 },
-  urns: { position: 'absolute', bottom: 0, left: 0, width: '100%', height: 150 },
+  urns: { position: 'absolute', bottom: 0, left: 0, width: 320, height: 150 },
 });

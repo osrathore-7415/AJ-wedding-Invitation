@@ -90,7 +90,7 @@ const FUNCTIONS: Function[] = [
     theme: 'Royal pastels',
     colors: ['#a8b6d9', '#e3c9d6', '#b6c9a8'],
     art: require('@/assets/invite/shubh_art.png'),
-    artStyle: { position: 'absolute', left: 4, top: 4, width: 66, height: 120 },
+    artStyle: { position: 'absolute', left: 4, top: 4, width: 54, height: 132 },
   },
 ];
 
