@@ -9,7 +9,6 @@ import { ScrollCard } from '@/components/invite/ScrollCard';
 import { BlessingsCard } from '@/components/invite/BlessingsCard';
 import { FamiliesCard } from '@/components/invite/FamiliesCard';
 import { CelebrationsRow } from '@/components/invite/Celebrations';
-import { PhotoStrip } from '@/components/invite/PhotoStrip';
 import { WishesCard } from '@/components/invite/WishesCard';
 import { SharePhotosCard } from '@/components/invite/SharePhotosCard';
 import { RsvpCard } from '@/components/invite/RsvpCard';
@@ -43,7 +42,6 @@ function Invitation() {
         <BlessingsCard />
         <FamiliesCard />
         <CelebrationsRow />
-        <PhotoStrip />
         <WishesCard />
         <SharePhotosCard />
         <RsvpCard />

@@ -42,10 +42,10 @@ const FUNCTIONS: Function[] = [
   },
   {
     id: 'mehndi',
-    ordinal: '29TH',
+    ordinal: '28TH',
     title: 'MEHNDI',
-    date: '29th January 2027',
-    weekday: 'Friday',
+    date: '28th January 2027',
+    weekday: 'Thursday',
     time: '11 am onwards',
     venue: 'City Park Resort, Satna, Madhya Pradesh',
     theme: 'Shades of green',
