@@ -41,7 +41,7 @@ export function FamiliesCard() {
         </Animated.View>
 
         <Animated.View style={[styles.content, { opacity: riseOpacity, transform: [{ translateY: riseY }] }]}>
-          <Text style={styles.request}>request your gracious presence{'\n'}at the wedding of their daughter</Text>
+          <Text style={styles.request}>request your gracious presence{'\n'}at the wedding of their son</Text>
           <Text style={styles.name}>Anjnesh</Text>
           <Text style={styles.with}>with</Text>
           <Text style={styles.name}>Avantika</Text>
