@@ -1,5 +1,5 @@
-import React from 'react';
-import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Image, Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { COLORS, FONTS } from '@/constants/theme';
 import { InvitationCard, Reveal } from './Reveal';
 
@@ -9,6 +9,9 @@ const CONTACTS = [
 ];
 
 export function RsvpCard() {
+  const [guestName, setGuestName] = useState('');
+  const [attending, setAttending] = useState<boolean | null>(null);
+
   const call = (phone: string) => {
     Linking.openURL(`tel:+91${phone}`).catch(() => undefined);
   };
@@ -24,6 +27,45 @@ export function RsvpCard() {
             Your gracious presence will make{'\n'}our celebration truly special.{'\n'}We look forward to celebrating{'\n'}this joyous occasion with you
           </Text>
           <Text style={styles.title}>RSVP</Text>
+
+          <View style={styles.attendBlock}>
+            <Text style={styles.attendQuestion}>Will you be joining us?</Text>
+            <TextInput
+              value={guestName}
+              onChangeText={setGuestName}
+              placeholder="Your name"
+              placeholderTextColor={COLORS.muted}
+              style={styles.nameInput}
+              accessibilityLabel="Your name"
+            />
+            <View style={styles.choiceRow}>
+              <Pressable
+                onPress={() => setAttending(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Yes, I will attend"
+                accessibilityState={{ selected: attending === true }}
+                style={[styles.choice, attending === true && styles.choiceYesSelected]}
+              >
+                <Text style={[styles.choiceText, attending === true && styles.choiceTextSelected]}>Yes</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setAttending(false)}
+                accessibilityRole="button"
+                accessibilityLabel="No, I cannot attend"
+                accessibilityState={{ selected: attending === false }}
+                style={[styles.choice, attending === false && styles.choiceNoSelected]}
+              >
+                <Text style={[styles.choiceText, attending === false && styles.choiceTextSelected]}>No</Text>
+              </Pressable>
+            </View>
+            {attending !== null && (
+              <Text style={styles.confirm}>
+                {attending
+                  ? `Thank you${guestName.trim() ? `, ${guestName.trim()}` : ''} — we have noted that you will be there.`
+                  : `Thank you${guestName.trim() ? `, ${guestName.trim()}` : ''} — we will miss you, but we are grateful to know.`}
+              </Text>
+            )}
+          </View>
 
           <View style={styles.list}>
             {CONTACTS.map((c) => (
@@ -65,6 +107,49 @@ const styles = StyleSheet.create({
     marginVertical: 12,
   },
   list: { width: '100%', marginTop: 6 },
+  attendBlock: { width: '100%', alignItems: 'center', marginBottom: 10 },
+  attendQuestion: {
+    fontFamily: FONTS.serifSemi,
+    fontSize: 16,
+    color: COLORS.ink,
+    letterSpacing: 0.4,
+    marginBottom: 8,
+  },
+  nameInput: {
+    width: '100%',
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.goldPale,
+    paddingVertical: 6,
+    paddingHorizontal: 4,
+    marginBottom: 14,
+    fontFamily: FONTS.serif,
+    fontSize: 15,
+    color: COLORS.ink,
+    textAlign: 'center',
+  },
+  choiceRow: { flexDirection: 'row', gap: 14, width: '100%' },
+  choice: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: COLORS.goldSoft,
+    backgroundColor: '#fffdf6',
+    alignItems: 'center',
+  },
+  choiceYesSelected: { backgroundColor: COLORS.olive, borderColor: COLORS.olive },
+  choiceNoSelected: { backgroundColor: COLORS.rose, borderColor: COLORS.rose },
+  choiceText: { fontFamily: FONTS.display, fontSize: 17, letterSpacing: 2, color: COLORS.gold },
+  choiceTextSelected: { color: COLORS.cream },
+  confirm: {
+    fontFamily: FONTS.serifItalic,
+    fontSize: 13,
+    color: COLORS.oliveSoft,
+    textAlign: 'center',
+    marginTop: 12,
+    lineHeight: 19,
+    paddingHorizontal: 8,
+  },
   row: {
     borderBottomWidth: 1,
     borderBottomColor: COLORS.goldPale,
