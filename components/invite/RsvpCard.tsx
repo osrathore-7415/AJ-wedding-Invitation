@@ -8,12 +8,31 @@ const CONTACTS = [
   { name: 'Kunwar Arunesh Singh Rathore', phone: '8602772006' },
 ];
 
+const WHATSAPP = '918770968669';
+const WHATSAPP_LABEL = '+91 87709 68669';
+
 export function RsvpCard() {
   const [guestName, setGuestName] = useState('');
   const [attending, setAttending] = useState<boolean | null>(null);
 
+  const choose = (value: boolean) => setAttending(value);
+
   const call = (phone: string) => {
     Linking.openURL(`tel:+91${phone}`).catch(() => undefined);
+  };
+
+  const sendRsvp = () => {
+    if (attending === null) return;
+    const who = guestName.trim() ? guestName.trim() : 'A guest of the family';
+    const status = attending
+      ? 'Yes — I will be there 🎉'
+      : 'No — unfortunately I cannot make it';
+    const body =
+      `Namaste Anjnesh & Avantika,\n\n` +
+      `RSVP: ${status}\n` +
+      `Name: ${who}\n` +
+      `— sent via the wedding invitation`;
+    Linking.openURL(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`).catch(() => undefined);
   };
 
   return (
@@ -30,6 +49,9 @@ export function RsvpCard() {
 
           <View style={styles.attendBlock}>
             <Text style={styles.attendQuestion}>Will you be joining us?</Text>
+            <Text style={styles.attendNote}>
+              Tap Yes or No — your response is sent to the couple on WhatsApp.
+            </Text>
             <TextInput
               value={guestName}
               onChangeText={setGuestName}
@@ -40,7 +62,7 @@ export function RsvpCard() {
             />
             <View style={styles.choiceRow}>
               <Pressable
-                onPress={() => setAttending(true)}
+                onPress={() => choose(true)}
                 accessibilityRole="button"
                 accessibilityLabel="Yes, I will attend"
                 accessibilityState={{ selected: attending === true }}
@@ -49,7 +71,7 @@ export function RsvpCard() {
                 <Text style={[styles.choiceText, attending === true && styles.choiceTextSelected]}>Yes</Text>
               </Pressable>
               <Pressable
-                onPress={() => setAttending(false)}
+                onPress={() => choose(false)}
                 accessibilityRole="button"
                 accessibilityLabel="No, I cannot attend"
                 accessibilityState={{ selected: attending === false }}
@@ -59,11 +81,22 @@ export function RsvpCard() {
               </Pressable>
             </View>
             {attending !== null && (
-              <Text style={styles.confirm}>
-                {attending
-                  ? `Thank you${guestName.trim() ? `, ${guestName.trim()}` : ''} — we have noted that you will be there.`
-                  : `Thank you${guestName.trim() ? `, ${guestName.trim()}` : ''} — we will miss you, but we are grateful to know.`}
-              </Text>
+              <>
+                <Text style={styles.confirm}>
+                  {attending
+                    ? `Thank you${guestName.trim() ? `, ${guestName.trim()}` : ''} — we have noted that you will be there.`
+                    : `Thank you${guestName.trim() ? `, ${guestName.trim()}` : ''} — we will miss you, but we are grateful to know.`}
+                </Text>
+                <Pressable
+                  style={styles.btn}
+                  onPress={sendRsvp}
+                  accessibilityRole="button"
+                  accessibilityLabel="Send my RSVP on WhatsApp"
+                >
+                  <Text style={styles.btnText}>Send my RSVP on WhatsApp</Text>
+                  <Text style={styles.btnSub}>to {WHATSAPP_LABEL}</Text>
+                </Pressable>
+              </>
             )}
           </View>
 
@@ -113,7 +146,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.ink,
     letterSpacing: 0.4,
-    marginBottom: 8,
+    marginBottom: 4,
+  },
+  attendNote: {
+    fontFamily: FONTS.serifItalic,
+    fontSize: 12,
+    color: COLORS.muted,
+    textAlign: 'center',
+    marginBottom: 10,
   },
   nameInput: {
     width: '100%',
@@ -150,6 +190,18 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     paddingHorizontal: 8,
   },
+  btn: {
+    marginTop: 14,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 24,
+    paddingVertical: 10,
+    paddingHorizontal: 22,
+    backgroundColor: '#fffdf6',
+    alignItems: 'center',
+  },
+  btnText: { fontFamily: FONTS.serifSemi, fontSize: 14, color: COLORS.gold, letterSpacing: 0.5 },
+  btnSub: { fontFamily: FONTS.serif, fontSize: 11, color: COLORS.muted, marginTop: 3 },
   row: {
     borderBottomWidth: 1,
     borderBottomColor: COLORS.goldPale,
