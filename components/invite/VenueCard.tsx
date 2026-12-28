@@ -3,7 +3,24 @@ import { Animated, Easing, Image, Linking, Pressable, StyleSheet, Text, View } f
 import { COLORS, FONTS } from '@/constants/theme';
 import { InvitationCard, Reveal } from './Reveal';
 
-const QUERY = 'City Park, Satna, Madhya Pradesh 485001';
+const VENUES = [
+  {
+    id: 'resort',
+    label: 'THE RESORT',
+    name: 'CITY PARK RESORT',
+    address: 'Satna, Madhya Pradesh\nPin code — 485001',
+    maps: 'https://www.google.com/maps/search/?api=1&query=City%20Park%2C%20Satna%2C%20Madhya%20Pradesh%20485001',
+    button: 'Open in Google Maps',
+  },
+  {
+    id: 'home',
+    label: 'THE HOME',
+    name: "Rathore's House",
+    address: 'Dhawari Lane No. 5\nSatna, Madhya Pradesh',
+    maps: 'https://maps.app.goo.gl/Uypn2RTzqjUXfoGg8?g_st=ac',
+    button: 'Open in Google Maps',
+  },
+];
 
 export function VenueCard() {
   const rise = useRef(new Animated.Value(0)).current;
@@ -21,8 +38,7 @@ export function VenueCard() {
   const y = rise.interpolate({ inputRange: [0, 1], outputRange: [26, 0] });
   const o = rise.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1] });
 
-  const openMaps = () => {
-    const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(QUERY)}`;
+  const openMaps = (url: string) => {
     Linking.openURL(url).catch(() => undefined);
   };
 
@@ -32,13 +48,25 @@ export function VenueCard() {
         <Image source={require('@/assets/invite/venue_flowers.png')} style={styles.flowers} resizeMode="contain" />
         <Animated.View style={[styles.body, { opacity: o, transform: [{ translateY: y }] }]}>
           <Text style={styles.kicker}>THE VENUE</Text>
-          <Text style={styles.title}>CITY PARK{'\n'}RESORT</Text>
-          <Text style={styles.addr}>Satna, Madhya Pradesh{'\n'}Pin code — 485001</Text>
-          <Text style={styles.note}>All celebrations are held at the resort grounds.</Text>
+          <Text style={styles.title}>WHERE WE{'\n'}CELEBRATE</Text>
 
-          <Pressable style={styles.btn} onPress={openMaps} accessibilityRole="button">
-            <Text style={styles.btnText}>Open in Google Maps</Text>
-          </Pressable>
+          {VENUES.map((v) => (
+            <View key={v.id} style={styles.block}>
+              <Text style={styles.blockLabel}>{v.label}</Text>
+              <Text style={styles.blockName}>{v.name}</Text>
+              <Text style={styles.addr}>{v.address}</Text>
+              <Pressable
+                style={styles.btn}
+                onPress={() => openMaps(v.maps)}
+                accessibilityRole="button"
+                accessibilityLabel={`${v.name} — open in Google Maps`}
+              >
+                <Text style={styles.btnText}>{v.button}</Text>
+              </Pressable>
+            </View>
+          ))}
+
+          <Text style={styles.note}>Tap a venue to get directions.</Text>
         </Animated.View>
         <Image source={require('@/assets/invite/venue_urns.png')} style={styles.urns} resizeMode="contain" />
       </InvitationCard>
@@ -52,37 +80,54 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: FONTS.serifBold, fontSize: 12, letterSpacing: 4, color: COLORS.gold },
   title: {
     fontFamily: FONTS.display,
-    fontSize: 26,
-    lineHeight: 38,
+    fontSize: 24,
+    lineHeight: 34,
     color: COLORS.ink,
     textAlign: 'center',
-    marginTop: 10,
+    marginTop: 8,
+    marginBottom: 4,
+  },
+  block: {
+    width: '100%',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: COLORS.goldPale,
+    paddingTop: 12,
+    marginTop: 12,
+  },
+  blockLabel: { fontFamily: FONTS.serifBold, fontSize: 10, letterSpacing: 3, color: COLORS.gold },
+  blockName: {
+    fontFamily: FONTS.display,
+    fontSize: 17,
+    lineHeight: 26,
+    color: COLORS.ink,
+    textAlign: 'center',
+    marginTop: 4,
   },
   addr: {
     fontFamily: FONTS.serif,
-    fontSize: 16,
+    fontSize: 14.5,
     color: COLORS.olive,
     textAlign: 'center',
-    lineHeight: 26,
-    marginTop: 12,
+    lineHeight: 22,
+    marginTop: 6,
   },
   note: {
     fontFamily: FONTS.serifItalic,
-    fontSize: 14,
+    fontSize: 13,
     color: COLORS.oliveSoft,
     textAlign: 'center',
-    marginTop: 12,
-    lineHeight: 21,
+    marginTop: 14,
   },
   btn: {
-    marginTop: 20,
+    marginTop: 12,
     borderWidth: 1,
     borderColor: COLORS.gold,
     borderRadius: 26,
-    paddingVertical: 11,
-    paddingHorizontal: 24,
+    paddingVertical: 9,
+    paddingHorizontal: 22,
     backgroundColor: '#fffdf6',
   },
-  btnText: { fontFamily: FONTS.serifSemi, fontSize: 15, color: COLORS.gold, letterSpacing: 0.6 },
+  btnText: { fontFamily: FONTS.serifSemi, fontSize: 14, color: COLORS.gold, letterSpacing: 0.6 },
   urns: { position: 'absolute', bottom: 0, left: 0, width: 320, height: 150 },
 });

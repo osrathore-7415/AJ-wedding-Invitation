@@ -34,7 +34,7 @@ const FUNCTIONS: Function[] = [
     date: '28th January 2027',
     weekday: 'Thursday',
     time: '11 am onwards',
-    venue: 'City Park Resort, Satna, Madhya Pradesh',
+    venue: "Rathore's House, Dhawari Lane No. 5, Satna, Madhya Pradesh",
     theme: 'Shades of green',
     colors: ['#55603f', '#7c8763', '#a8b48c'],
     art: require('@/assets/invite/mehndi_art.png'),
