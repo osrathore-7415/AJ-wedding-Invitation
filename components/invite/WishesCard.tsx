@@ -6,11 +6,6 @@ import { InvitationCard, Reveal } from './Reveal';
 const WHATSAPP = '918770968669';
 const WHATSAPP_LABEL = '+91 87709 68669';
 
-const SAMPLE_WISHES = [
-  { name: 'Kavya', text: 'Wishing you both a lifetime of laughter, adventure and love. So happy to be at the mandap!' },
-  { name: 'Rahul', text: 'So happy for you two. May you always be a spot on the dance floor at the Sangeet.' },
-];
-
 export function WishesCard() {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -57,15 +52,6 @@ export function WishesCard() {
             <Text style={styles.btnText}>Send wishes on WhatsApp</Text>
             <Text style={styles.btnSub}>to {WHATSAPP_LABEL}</Text>
           </Pressable>
-
-          <View style={styles.wishes}>
-            {SAMPLE_WISHES.map((w) => (
-              <View key={w.name} style={styles.wish}>
-                <Text style={styles.wishText}>“{w.text}”</Text>
-                <Text style={styles.wishName}>{w.name.toUpperCase()}</Text>
-              </View>
-            ))}
-          </View>
         </View>
       </InvitationCard>
     </Reveal>
@@ -113,19 +99,4 @@ const styles = StyleSheet.create({
   },
   btnText: { fontFamily: FONTS.serifSemi, fontSize: 14, color: COLORS.gold, letterSpacing: 0.5 },
   btnSub: { fontFamily: FONTS.serif, fontSize: 11, color: COLORS.muted, marginTop: 3 },
-  wishes: { width: '100%', marginTop: 16 },
-  wish: {
-    borderLeftWidth: 2,
-    borderLeftColor: COLORS.goldSoft,
-    paddingLeft: 10,
-    marginBottom: 12,
-  },
-  wishText: { fontFamily: FONTS.serifItalic, fontSize: 13, color: COLORS.olive, lineHeight: 20 },
-  wishName: {
-    fontFamily: FONTS.serifBold,
-    fontSize: 11,
-    color: COLORS.muted,
-    letterSpacing: 1.5,
-    marginTop: 4,
-  },
 });

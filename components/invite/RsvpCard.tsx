@@ -49,9 +49,6 @@ export function RsvpCard() {
 
           <View style={styles.attendBlock}>
             <Text style={styles.attendQuestion}>Will you be joining us?</Text>
-            <Text style={styles.attendNote}>
-              Tap Yes or No — your response is sent to the couple on WhatsApp.
-            </Text>
             <TextInput
               value={guestName}
               onChangeText={setGuestName}
@@ -146,13 +143,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.ink,
     letterSpacing: 0.4,
-    marginBottom: 4,
-  },
-  attendNote: {
-    fontFamily: FONTS.serifItalic,
-    fontSize: 12,
-    color: COLORS.muted,
-    textAlign: 'center',
     marginBottom: 10,
   },
   nameInput: {
