@@ -44,8 +44,13 @@ export function VenueCard() {
 
   return (
     <Reveal>
-      <InvitationCard>
-        <Image source={require('@/assets/invite/venue_flowers.png')} style={styles.flowers} resizeMode="contain" />
+      <InvitationCard ratio={2.05}>
+        <View style={styles.urnsWrap} pointerEvents="none">
+          <Image source={require('@/assets/invite/venue_urns.png')} style={styles.urns} resizeMode="contain" />
+        </View>
+        <View style={styles.flowersWrap} pointerEvents="none">
+          <Image source={require('@/assets/invite/venue_flowers.png')} style={styles.flowers} resizeMode="contain" />
+        </View>
         <Animated.View style={[styles.body, { opacity: o, transform: [{ translateY: y }] }]}>
           <Text style={styles.kicker}>THE VENUE</Text>
           <Text style={styles.title}>WHERE WE{'\n'}CELEBRATE</Text>
@@ -68,15 +73,23 @@ export function VenueCard() {
 
           <Text style={styles.note}>Tap a venue to get directions.</Text>
         </Animated.View>
-        <Image source={require('@/assets/invite/venue_urns.png')} style={styles.urns} resizeMode="contain" />
       </InvitationCard>
     </Reveal>
   );
 }
 
 const styles = StyleSheet.create({
-  flowers: { position: 'absolute', top: 0, right: 0, width: 92, height: 210 },
-  body: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 30, paddingTop: 60 },
+  flowersWrap: { position: 'absolute', top: 0, right: 0, width: 78, height: 185, opacity: 0.95 },
+  flowers: { width: '100%', height: '100%' },
+  body: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 26,
+    paddingTop: 56,
+    paddingBottom: 100,
+    zIndex: 2,
+  },
   kicker: { fontFamily: FONTS.serifBold, fontSize: 12, letterSpacing: 4, color: COLORS.gold },
   title: {
     fontFamily: FONTS.display,
@@ -129,5 +142,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#fffdf6',
   },
   btnText: { fontFamily: FONTS.serifSemi, fontSize: 14, color: COLORS.gold, letterSpacing: 0.6 },
-  urns: { position: 'absolute', bottom: 0, left: 0, width: 320, height: 150 },
+  urnsWrap: { position: 'absolute', bottom: 0, left: 0, width: 270, height: 105, opacity: 0.5, zIndex: 0 },
+  urns: { width: '100%', height: '100%' },
 });
